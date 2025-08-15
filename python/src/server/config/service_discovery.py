@@ -35,19 +35,19 @@ class ServiceDiscovery:
 
         if not server_port:
             raise ValueError(
-                "DEVTOOLX_SERVER_PORT (or ARCHON_SERVER_PORT) environment variable is required. "
+                "ARCHON_SERVER_PORT environment variable is required. "
                 "Please set it in your .env file or environment. "
                 "Default value: 8181"
             )
         if not mcp_port:
             raise ValueError(
-                "DEVTOOLX_MCP_PORT (or ARCHON_MCP_PORT) environment variable is required. "
+                "ARCHON_MCP_PORT environment variable is required. "
                 "Please set it in your .env file or environment. "
                 "Default value: 8051"
             )
         if not agents_port:
             raise ValueError(
-                "DEVTOOLX_AGENTS_PORT (or ARCHON_AGENTS_PORT) environment variable is required. "
+                "ARCHON_AGENTS_PORT environment variable is required. "
                 "Please set it in your .env file or environment. "
                 "Default value: 8052"
             )
