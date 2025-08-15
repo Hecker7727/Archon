@@ -69,8 +69,8 @@ _shared_context = None
 
 server_host = "0.0.0.0"  # Listen on all interfaces
 
-# Require ARCHON_MCP_PORT to be set
-mcp_port = os.getenv("ARCHON_MCP_PORT")
+# Require MCP port to be set (prefer DEVTOOLX_MCP_PORT, fallback to ARCHON_MCP_PORT)
+mcp_port = os.getenv("DEVTOOLX_MCP_PORT") or os.getenv("ARCHON_MCP_PORT")
 if not mcp_port:
     raise ValueError(
         "ARCHON_MCP_PORT environment variable is required. "

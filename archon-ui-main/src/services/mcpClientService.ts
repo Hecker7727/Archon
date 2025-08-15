@@ -399,7 +399,7 @@ class MCPClientService {
    */
   async createArchonClient(): Promise<MCPClient> {
     // Require ARCHON_MCP_PORT to be set
-    const mcpPort = import.meta.env.ARCHON_MCP_PORT;
+    const mcpPort = (import.meta.env as any).DEVTOOLX_MCP_PORT || (import.meta.env as any).ARCHON_MCP_PORT;
     if (!mcpPort) {
       throw new Error(
         'ARCHON_MCP_PORT environment variable is required. ' +

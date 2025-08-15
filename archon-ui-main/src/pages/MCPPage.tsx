@@ -206,13 +206,13 @@ export const MCPPage = () => {
     
     const configString = JSON.stringify(httpConfig);
     const base64Config = btoa(configString);
-    return `cursor://anysphere.cursor-deeplink/mcp/install?name=archon&config=${base64Config}`;
+    return `cursor://anysphere.cursor-deeplink/mcp/install?name=DevToolx&config=${base64Config}`;
   };
 
   const handleCursorOneClick = () => {
     const deeplink = generateCursorDeeplink();
     window.location.href = deeplink;
-    showToast('Opening Cursor with Archon MCP configuration...', 'info');
+    showToast("Opening Cursor with DevToolx MCP configuration...", 'info');
   };
 
 
@@ -441,12 +441,12 @@ export const MCPPage = () => {
           {/* Server Control + Server Logs */}
           <motion.div className="grid grid-cols-1 lg:grid-cols-2 gap-6" variants={itemVariants}>
             
-            {/* Left Column: Archon MCP Server */}
-            <div className="flex flex-col">
-              <h2 className="text-xl font-semibold text-gray-800 dark:text-white mb-4 flex items-center">
-                <Server className="mr-2 text-blue-500" size={20} />
-                Archon MCP Server
-              </h2>
+                          {/* Left Column: DevToolx MCP Server */}
+              <div className="flex flex-col">
+                <h2 className="text-xl font-semibold text-gray-800 dark:text-white mb-4 flex items-center">
+                  <Server className="mr-2 text-blue-500" size={20} />
+                  DevToolx MCP Server
+                </h2>
               
               <Card accentColor="blue" className="space-y-6 flex-1">
                 {/* Status Display */}

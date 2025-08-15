@@ -24,6 +24,8 @@ ALLOWED_INTERNAL_IPS = [
     "172.18.0.0/16",  # Docker network range
     "archon-agents",  # Docker service name
     "archon-mcp",  # Docker service name
+    "devtoolx-agents",  # Backward/forward compatibility
+    "devtoolx-mcp",  # Backward/forward compatibility
 ]
 
 
@@ -98,7 +100,7 @@ async def get_agent_credentials(request: Request) -> dict[str, Any]:
                 "AGENT_MAX_RETRIES", default="3"
             ),
             # MCP endpoint
-            "MCP_SERVICE_URL": f"http://archon-mcp:{os.getenv('ARCHON_MCP_PORT')}",
+            "MCP_SERVICE_URL": f"http://archon-mcp:{os.getenv('DEVTOOLX_MCP_PORT') or os.getenv('ARCHON_MCP_PORT')}",
             # Additional settings
             "LOG_LEVEL": await credential_service.get_credential("LOG_LEVEL", default="INFO"),
         }

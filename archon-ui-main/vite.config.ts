@@ -16,10 +16,10 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
   // For internal Docker communication, use the service name
   // For external access, use the HOST from environment
   const isDocker = process.env.DOCKER_ENV === 'true' || !!process.env.HOSTNAME;
-  const internalHost = 'archon-server';  // Docker service name for internal communication
+  const internalHost = 'archon-server';  // Docker service name for internal communication (DevToolx compatible)
   const externalHost = process.env.HOST || 'localhost';  // Host for external access
   const host = isDocker ? internalHost : externalHost;
-  const port = process.env.ARCHON_SERVER_PORT || env.ARCHON_SERVER_PORT || '8181';
+  const port = process.env.DEVTOOLX_SERVER_PORT || env.DEVTOOLX_SERVER_PORT || process.env.ARCHON_SERVER_PORT || env.ARCHON_SERVER_PORT || '8181';
   
   return {
     plugins: [
