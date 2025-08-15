@@ -41,7 +41,7 @@ describe('API Configuration', () => {
       expect(getApiUrl()).toBe('');
     });
 
-    it('should throw error when ARCHON_SERVER_PORT is not set in development', async () => {
+    it('should throw error when ARCHON_SERVER_PORT is not set in development (backward compatible)', async () => {
       // Development mode without port
       delete (import.meta.env as any).PROD;
       delete (import.meta.env as any).VITE_API_URL;

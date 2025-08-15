@@ -1,7 +1,7 @@
 """
-FastAPI Backend for Archon Knowledge Engine
+FastAPI Backend for Soulcloude's DevToolx Knowledge Engine
 
-This is the main entry point for the Archon backend API.
+This is the main entry point for the DevToolx backend API.
 It uses a modular approach with separate API modules for different functionality.
 
 Modules:
@@ -47,13 +47,13 @@ from .socketio_app import create_socketio_app
 
 # Import missing dependencies that the modular APIs need
 try:
-    from crawl4ai import AsyncWebCrawler, BrowserConfig
-    from sentence_transformers import CrossEncoder
+	from crawl4ai import AsyncWebCrawler, BrowserConfig
+	from sentence_transformers import CrossEncoder
 except ImportError:
-    # These are optional dependencies for full functionality
-    AsyncWebCrawler = None
-    BrowserConfig = None
-    CrossEncoder = None
+	# These are optional dependencies for full functionality
+	AsyncWebCrawler = None
+	BrowserConfig = None
+	CrossEncoder = None
 
 # Logger will be initialized after credentials are loaded
 logger = logging.getLogger(__name__)
@@ -72,106 +72,106 @@ _initialization_complete = False
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Application lifespan manager for startup and shutdown tasks."""
-    global _initialization_complete
-    _initialization_complete = False
+	"""Application lifespan manager for startup and shutdown tasks."""
+	global _initialization_complete
+	_initialization_complete = False
 
-    # Startup
-    logger.info("🚀 Starting Archon backend...")
+	# Startup
+	logger.info("🚀 Starting DevToolx backend...")
 
-    try:
-        # Initialize credentials from database FIRST - this is the foundation for everything else
-        await initialize_credentials()
+	try:
+		# Initialize credentials from database FIRST - this is the foundation for everything else
+		await initialize_credentials()
 
-        # Now that credentials are loaded, we can properly initialize logging
-        # This must happen AFTER credentials so LOGFIRE_ENABLED is set from database
-        setup_logfire(service_name="archon-backend")
+		# Now that credentials are loaded, we can properly initialize logging
+		# This must happen AFTER credentials so LOGFIRE_ENABLED is set from database
+		setup_logfire(service_name="devtoolx-backend")
 
-        # Now we can safely use the logger
-        logger.info("✅ Credentials initialized")
-        api_logger.info("🔥 Logfire initialized for backend")
+		# Now we can safely use the logger
+		logger.info("✅ Credentials initialized")
+		api_logger.info("🔥 Logfire initialized for backend")
 
-        # Initialize crawling context
-        try:
-            await initialize_crawler()
-        except Exception as e:
-            api_logger.warning(f"Could not fully initialize crawling context: {str(e)}")
+		# Initialize crawling context
+		try:
+			await initialize_crawler()
+		except Exception as e:
+			api_logger.warning(f"Could not fully initialize crawling context: {str(e)}")
 
-        # Make crawling context available to modules
-        # Crawler is now managed by CrawlerManager
+		# Make crawling context available to modules
+		# Crawler is now managed by CrawlerManager
 
-        # Initialize Socket.IO services
-        try:
-            # Import API modules to register their Socket.IO handlers
-            api_logger.info("✅ Socket.IO handlers imported from API modules")
-        except Exception as e:
-            api_logger.warning(f"Could not initialize Socket.IO services: {e}")
+		# Initialize Socket.IO services
+		try:
+			# Import API modules to register their Socket.IO handlers
+			api_logger.info("✅ Socket.IO handlers imported from API modules")
+		except Exception as e:
+			api_logger.warning(f"Could not initialize Socket.IO services: {e}")
 
-        # Initialize prompt service
-        try:
-            from .services.prompt_service import prompt_service
+		# Initialize prompt service
+		try:
+			from .services.prompt_service import prompt_service
 
-            await prompt_service.load_prompts()
-            api_logger.info("✅ Prompt service initialized")
-        except Exception as e:
-            api_logger.warning(f"Could not initialize prompt service: {e}")
+			await prompt_service.load_prompts()
+			api_logger.info("✅ Prompt service initialized")
+		except Exception as e:
+			api_logger.warning(f"Could not initialize prompt service: {e}")
 
-        # Set the main event loop for background tasks
-        try:
-            from .services.background_task_manager import get_task_manager
+		# Set the main event loop for background tasks
+		try:
+			from .services.background_task_manager import get_task_manager
 
-            task_manager = get_task_manager()
-            current_loop = asyncio.get_running_loop()
-            task_manager.set_main_loop(current_loop)
-            api_logger.info("✅ Main event loop set for background tasks")
-        except Exception as e:
-            api_logger.warning(f"Could not set main event loop: {e}")
+			task_manager = get_task_manager()
+			current_loop = asyncio.get_running_loop()
+			task_manager.set_main_loop(current_loop)
+			api_logger.info("✅ Main event loop set for background tasks")
+		except Exception as e:
+			api_logger.warning(f"Could not set main event loop: {e}")
 
-        # MCP Client functionality removed from architecture
-        # Agents now use MCP tools directly
+		# MCP Client functionality removed from architecture
+		# Agents now use MCP tools directly
 
-        # Mark initialization as complete
-        _initialization_complete = True
-        api_logger.info("🎉 Archon backend started successfully!")
+		# Mark initialization as complete
+		_initialization_complete = True
+		api_logger.info("🎉 DevToolx backend started successfully!")
 
-    except Exception as e:
-        api_logger.error(f"❌ Failed to start backend: {str(e)}")
-        raise
+	except Exception as e:
+		api_logger.error(f"❌ Failed to start backend: {str(e)}")
+		raise
 
-    yield
+	yield
 
-    # Shutdown
-    _initialization_complete = False
-    api_logger.info("🛑 Shutting down Archon backend...")
+	# Shutdown
+	_initialization_complete = False
+	api_logger.info("🛑 Shutting down DevToolx backend...")
 
-    try:
-        # MCP Client cleanup not needed
+	try:
+		# MCP Client cleanup not needed
 
-        # Cleanup crawling context
-        try:
-            await cleanup_crawler()
-        except Exception as e:
-            api_logger.warning("Could not cleanup crawling context", error=str(e))
+		# Cleanup crawling context
+		try:
+			await cleanup_crawler()
+		except Exception as e:
+			api_logger.warning("Could not cleanup crawling context", error=str(e))
 
-        # Cleanup background task manager
-        try:
-            await cleanup_task_manager()
-            api_logger.info("Background task manager cleaned up")
-        except Exception as e:
-            api_logger.warning("Could not cleanup background task manager", error=str(e))
+		# Cleanup background task manager
+		try:
+			await cleanup_task_manager()
+			api_logger.info("Background task manager cleaned up")
+		except Exception as e:
+			api_logger.warning("Could not cleanup background task manager", error=str(e))
 
-        api_logger.info("✅ Cleanup completed")
+		api_logger.info("✅ Cleanup completed")
 
-    except Exception as e:
-        api_logger.error(f"❌ Error during shutdown: {str(e)}")
+	except Exception as e:
+		api_logger.error(f"❌ Error during shutdown: {str(e)}")
 
 
 # Create FastAPI application
 app = FastAPI(
-    title="Archon Knowledge Engine API",
-    description="Backend API for the Archon knowledge management and project automation platform",
-    version="1.0.0",
-    lifespan=lifespan,
+	title="Soulcloude's DevToolx Knowledge Engine API",
+	description="Backend API for Soulcloude's DevToolx knowledge management and project automation platform",
+	version="1.0.0",
+	lifespan=lifespan,
 )
 
 # Configure CORS

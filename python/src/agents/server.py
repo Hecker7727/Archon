@@ -70,7 +70,7 @@ async def fetch_credentials_from_server():
         try:
             async with httpx.AsyncClient() as client:
                 # Call the server's internal credentials endpoint
-                server_port = os.getenv("ARCHON_SERVER_PORT")
+                server_port = os.getenv("DEVTOOLX_SERVER_PORT") or os.getenv("ARCHON_SERVER_PORT")
                 if not server_port:
                     raise ValueError(
                         "ARCHON_SERVER_PORT environment variable is required. "
@@ -177,7 +177,7 @@ async def run_agent(request: AgentRequest):
         deps = {
             "context": request.context or {},
             "options": request.options or {},
-            "mcp_endpoint": os.getenv("MCP_SERVICE_URL", "http://archon-mcp:8051"),
+            "mcp_endpoint": os.getenv("MCP_SERVICE_URL", f"http://archon-mcp:{os.getenv('DEVTOOLX_MCP_PORT') or os.getenv('ARCHON_MCP_PORT','8051')}"),
         }
 
         # Run the agent

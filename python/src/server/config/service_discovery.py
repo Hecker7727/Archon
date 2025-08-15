@@ -28,10 +28,10 @@ class ServiceDiscovery:
     """
 
     def __init__(self):
-        # Get ports during initialization
-        server_port = os.getenv("ARCHON_SERVER_PORT")
-        mcp_port = os.getenv("ARCHON_MCP_PORT")
-        agents_port = os.getenv("ARCHON_AGENTS_PORT")
+        # Get ports during initialization (prefer DevToolx*, fallback to Archon*)
+        server_port = os.getenv("DEVTOOLX_SERVER_PORT") or os.getenv("ARCHON_SERVER_PORT")
+        mcp_port = os.getenv("DEVTOOLX_MCP_PORT") or os.getenv("ARCHON_MCP_PORT")
+        agents_port = os.getenv("DEVTOOLX_AGENTS_PORT") or os.getenv("ARCHON_AGENTS_PORT")
 
         if not server_port:
             raise ValueError(
@@ -61,11 +61,17 @@ class ServiceDiscovery:
         self.environment = self._detect_environment()
         self._cache: dict[str, str] = {}
 
-    # Service name mappings
+    # Service name mappings (canonical Archon names, DevToolx synonyms supported)
     SERVICE_NAMES = {
+        # Canonical (Docker service names in docker-compose.yml)
         "api": "archon-server",
         "mcp": "archon-mcp",
         "agents": "archon-agents",
+        # Backward/forward compatibility synonyms
+        "devtoolx-server": "archon-server",
+        "devtoolx-mcp": "archon-mcp",
+        "devtoolx-agents": "archon-agents",
+        # Explicit self mappings for completeness
         "archon-server": "archon-server",
         "archon-mcp": "archon-mcp",
         "archon-agents": "archon-agents",
@@ -90,7 +96,7 @@ class ServiceDiscovery:
             protocol: Protocol to use (default: "http")
 
         Returns:
-            Full service URL (e.g., "http://archon-api:8080")
+            Full service URL (e.g., "http://archon-server:8080")
         """
         cache_key = f"{protocol}://{service}"
         if cache_key in self._cache:
@@ -106,8 +112,20 @@ class ServiceDiscovery:
 
         if self.environment == Environment.DOCKER_COMPOSE:
             # Docker Compose uses service names directly
-            # Check for override via environment variable
-            host = os.getenv(f"{service_name.upper().replace('-', '_')}_HOST", service_name)
+            # Check for override via environment variable (support both brands)
+            # Example: ARCHON_SERVER_HOST or DEVTOOLX_SERVER_HOST
+            override_key = f"{service_name.upper().replace('-', '_')}_HOST"
+            alt_service_name = (
+                "devtoolx-server"
+                if service_name == "archon-server"
+                else "devtoolx-mcp"
+                if service_name == "archon-mcp"
+                else "devtoolx-agents"
+                if service_name == "archon-agents"
+                else service_name
+            )
+            alt_override_key = f"{alt_service_name.upper().replace('-', '_')}_HOST"
+            host = os.getenv(override_key) or os.getenv(alt_override_key) or service_name
             url = f"{protocol}://{host}:{port}"
 
         else:
@@ -171,11 +189,7 @@ class ServiceDiscovery:
 
     def get_all_services(self) -> dict[str, str]:
         """Get URLs for all known services"""
-        return {
-            service: self.get_service_url(service)
-            for service in self.SERVICE_NAMES.keys()
-            if not service.startswith("archon-")  # Skip duplicates
-        }
+        return {service: self.get_service_url(service) for service in ("api", "mcp", "agents")}
 
     @property
     def is_docker(self) -> bool:

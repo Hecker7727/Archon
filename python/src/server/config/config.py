@@ -84,11 +84,11 @@ def load_environment_config() -> EnvironmentConfig:
     host = os.getenv("HOST", "0.0.0.0")
     port_str = os.getenv("PORT")
     if not port_str:
-        # This appears to be for MCP configuration based on default 8051
-        port_str = os.getenv("ARCHON_MCP_PORT")
+        # Prefer DevToolx, fallback to Archon for backward compatibility
+        port_str = os.getenv("DEVTOOLX_MCP_PORT") or os.getenv("ARCHON_MCP_PORT")
         if not port_str:
             raise ConfigurationError(
-                "PORT or ARCHON_MCP_PORT environment variable is required. "
+                "PORT or DEVTOOLX_MCP_PORT (or ARCHON_MCP_PORT) environment variable is required. "
                 "Please set it in your .env file or environment. "
                 "Default value: 8051"
             )

@@ -77,7 +77,7 @@ export const OnboardingPage = () => {
               </div>
               
               <h1 className="text-3xl font-bold text-gray-800 dark:text-white mb-4">
-                Welcome to Archon
+                Welcome to Soulcloude's DevToolx
               </h1>
               
               <p className="text-lg text-gray-600 dark:text-zinc-400 mb-8 max-w-md mx-auto">
@@ -143,7 +143,7 @@ export const OnboardingPage = () => {
               </h1>
               
               <p className="text-lg text-gray-600 dark:text-zinc-400 mb-8 max-w-md mx-auto">
-                You're ready to start using Archon. Begin by adding knowledge sources through website crawling or document uploads.
+                You're ready to start using Soulcloude's DevToolx. Begin by adding knowledge sources through website crawling or document uploads.
               </p>
               
               <Button
@@ -152,7 +152,7 @@ export const OnboardingPage = () => {
                 onClick={handleComplete}
                 className="min-w-[200px]"
               >
-                Start Using Archon
+                Start Using DevToolx
               </Button>
             </Card>
           </motion.div>

@@ -20,7 +20,7 @@ export function getApiUrl(): string {
   // For development, construct from window location
   const protocol = window.location.protocol;
   const host = window.location.hostname;
-  const port = import.meta.env.ARCHON_SERVER_PORT;
+  const port = import.meta.env.DEVTOOLX_SERVER_PORT || import.meta.env.ARCHON_SERVER_PORT;
   
   if (!port) {
     throw new Error(

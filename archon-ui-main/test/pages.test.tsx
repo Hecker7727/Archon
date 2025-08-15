@@ -51,9 +51,9 @@ describe('Page Load Tests', () => {
   })
 
   test('onboarding page renders', () => {
-    const MockOnboardingPage = () => <h1>Welcome to Archon</h1>
+    const MockOnboardingPage = () => <h1>Welcome to Soulcloude's DevToolx</h1>
     render(<MockOnboardingPage />)
-    expect(screen.getByText('Welcome to Archon')).toBeInTheDocument()
+    expect(screen.getByText("Welcome to Soulcloude's DevToolx")).toBeInTheDocument()
   })
 })
 
